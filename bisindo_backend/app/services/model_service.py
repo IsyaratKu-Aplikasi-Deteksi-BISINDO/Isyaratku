@@ -11,7 +11,7 @@ from pathlib import Path
 MODEL_PATH = (
     Path(__file__).resolve().parent.parent
     / "models"
-    / "si2_body_right_random_resampling_seed52.keras"
+    / "si2_best.keras"
 )
 
 SEQUENCE_LENGTH = 30
