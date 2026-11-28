@@ -1612,108 +1612,15 @@ class _HomePageState extends State<HomePage> {
                     _lastRawSequence.length == sequenceLength,
               ),
 
-              const SizedBox(height: 20),
+              
+              
 
-              const Text(
-                'Data Koordinat Mentah MediaPipe',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: Color(0xFF183153),
-                ),
-              ),
+              
 
-              coordinateSection('BODY RAW', bodyCoordinates),
 
-              coordinateSection(
-                'LEFT HAND RAW',
-                leftHandCoordinates,
-              ),
 
-              coordinateSection(
-                'RIGHT HAND RAW',
-                rightHandCoordinates,
-              ),
 
-              const SizedBox(height: 20),
-
-              const Text(
-                'Data Koordinat Normalisasi',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                  color: Color(0xFF183153),
-                ),
-              ),
-
-              coordinateSection(
-                'MODEL FEATURES - BODY + RIGHT HAND',
-                normalizedCoordinates,
-              ),
-
-              const SizedBox(height: 16),
-
-              // COPY VALIDATION SUMMARY BUTTON
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: FilledButton.icon(
-                  onPressed:
-                      _lastRawSequence.length == sequenceLength
-                          ? _copyValidationData
-                          : null,
-                  icon: const Icon(Icons.copy),
-                  label: const Text(
-                    'Salin Ringkasan Validasi',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF145DA0),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              // EXPORT JSON BUTTON
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: FilledButton.icon(
-                  onPressed:
-                      _lastRawSequence.length == sequenceLength &&
-                              !_isExportingJson
-                          ? _exportValidationJson
-                          : null,
-                  icon: _isExportingJson
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Icon(
-                          Icons.file_download_outlined,
-                        ),
-                  label: Text(
-                    _isExportingJson
-                        ? 'Mengekspor JSON...'
-                        : 'Ekspor Data Validasi JSON',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF16805D),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 20),
+            
             ],
           ),
         ),
