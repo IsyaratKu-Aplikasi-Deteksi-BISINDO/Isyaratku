@@ -41,7 +41,7 @@ File utama:
 Model yang digunakan oleh backend saat ini:
 
 ```text
-si1_body_right_random_resampling_seed45.keras
+si1_best.keras
 ```
 
 ## 2. Teknologi yang Digunakan
@@ -136,6 +136,11 @@ Keterangan:
 - `-d`: menjalankan container di background.
 - `--name bisindo-api`: memberikan nama container.
 - `-p 8000:8000`: menghubungkan port 8000 komputer dengan port 8000 container.
+
+### Jika sudah dimasukkan ke docker gunakan ini prompt ini untuk menjalankannya
+```powershell
+docker start bisindo-api
+```
 
 ### 4.4 Memeriksa Status Container
 
