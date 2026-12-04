@@ -34,6 +34,25 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+
+            // R8 minification dan resource shrinking dimatikan untuk build release.
+            //
+            // Flutter Gradle Plugin menyalakan keduanya secara default
+            // (FlutterPlugin.kt: releaseBuildType.isMinifyEnabled = true), sehingga
+            // nama kelas, method, dan field di-obfuscate/di-strip oleh R8. Akibatnya
+            // bagian yang diakses secara reflektif atau lewat JNI gagal saat runtime
+            // dan aplikasi force close ketika "Mulai Deteksi" ditekan:
+            //   - MediaPipe Holistic (tasks-vision) memanggil API native lewat JNI
+            //     berdasarkan nama kelas dan field, mis. field protobuf "platform_".
+            //   - Callback/objek Kotlin (MainActivity, executor, lambda) dipanggil
+            //     balik dari native dan dari thread inference.
+            //   - CameraX memakai ServiceLoader/refleksi untuk memuat implementasi
+            //     kamera pada perangkat tertentu.
+            //
+            // Karena nilai di bawah ini ditulis di script build, nilainya menimpa
+            // (override) nilai true yang dipasang plugin saat apply().
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }
